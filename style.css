@@ -1,0 +1,429 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: linear-gradient(135deg, #0f0c29, #251d7e, #24243e);
+  color: #fff;
+  min-height: 100vh;
+  padding: 20px 15px;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 30px;
+  align-items: start;
+}
+
+/* Esquerda */
+.left-side {
+  padding-top: 40px;
+}
+
+.left-side h1 {
+  font-size: 2.8rem;
+  margin-bottom: 1rem;
+}
+
+.left-side p {
+  font-size: 1.2rem;
+  color: #ddd;
+  max-width: 600px;
+  line-height: 1.6;
+}
+
+/* Direita */
+.right-side {
+  padding-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.social-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 30px 24px;
+  border: 1px solid rgba(255,255,255,0.12);
+  text-align: center;
+}
+
+.profile-pic {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid rgba(255,255,255,0.25);
+  margin: 0 auto 20px;
+  display: block;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+}
+
+.social-card h2 {
+  font-size: 1.6rem;
+  margin-bottom: 8px;
+}
+
+.social-card p {
+  color: #bbb;
+  margin-bottom: 24px;
+  font-size: 0.95rem;
+}
+
+.social-links {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.social-links a {
+  background: rgba(255,255,255,0.1);
+  color: white;
+  text-decoration: none;
+  padding: 14px 20px;
+  border-radius: 12px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.25s;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.social-links a:hover {
+  background: rgba(255,255,255,0.2);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* Botões */
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.btn {
+  padding: 16px 24px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn-primary {
+  background: #6366f1;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #4649e5;
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: #fffcc3;
+  color: rgb(17, 0, 56);
+}
+
+.btn-secondary:hover {
+  background: #c9b58b;
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid #a78bfa;
+  color: #a78bfa;
+}
+
+.btn-outline:hover {
+  background: #a78bfa;
+  color: #111;
+  transform: translateY(-2px);
+}
+
+/* Responsivo */
+@media (max-width: 850px) {
+  .container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  
+  .right-side {
+    flex-direction: column-reverse;
+  }
+  
+  .social-card {
+    order: 2;
+  }
+  
+  .action-buttons {
+    order: 1;
+  }
+}
+
+/* Quando estiver visível (classe active) */
+#social-card.active {
+  display: block;
+}
+/* ------------------ Card de Contato ------------------ */
+.contact-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 30px 24px;
+  border: 1px solid rgba(255,255,255,0.12);
+  text-align: center;
+}
+
+.contact-card h2 {
+  font-size: 1.6rem;
+  margin-bottom: 8px;
+}
+
+.contact-card p {
+  color: #bbb;
+  margin-bottom: 24px;
+  font-size: 0.95rem;
+}
+
+.contact-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* 2 colunas no desktop */
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.contact-links a {
+  background: rgba(255,255,255,0.1);
+  color: white;
+  text-decoration: none;
+  padding: 16px 12px;
+  border-radius: 12px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.25s;
+  border: 1px solid rgba(255,255,255,0.08);
+  font-size: 0.95rem;
+}
+
+.contact-links a:hover {
+  background: rgba(255,255,255,0.2);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* Ícones maiores e centralizados */
+.contact-links i {
+  font-size: 1.4rem;
+}
+
+/* Mobile: 1 coluna só */
+@media (max-width: 850px) {
+  .contact-links {
+    grid-template-columns: 1fr;
+  }
+}
+.contact-links a[href*="wa.me"] {
+  background: rgba(37, 211, 102, 0.25); /* verde whatsapp */
+}
+.contact-links a[href*="wa.me"]:hover {
+  background: rgba(37, 211, 102, 0.45);
+}
+
+/* Classe que mostra o card */
+.contact-card.visible {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Card de redes sociais - começa escondido */
+#social-card {
+  display: none;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.4s ease;
+}
+
+#social-card.active {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Card de contato - começa escondido (já deve estar parecido) */
+.contact-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 30px 24px;
+  border: 1px solid rgba(255,255,255,0.12);
+  text-align: center;
+  
+  display: none;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.4s ease;
+}
+
+.contact-card.visible {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Opcional: cor especial pro WhatsApp (já tem, mas fica aqui pra referência) */
+.contact-links a[href*="wa.me"] {
+  background: rgba(37, 211, 102, 0.25);
+}
+.contact-links a[href*="wa.me"]:hover {
+  background: rgba(37, 211, 102, 0.45);
+}
+/* ========== Card de Links Extras ========== */
+.extras-card {
+  display: none;
+  opacity: 0;
+  transform: translateY(20px) scale(0.97);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 28px 22px;
+  backdrop-filter: blur(12px);
+  position: relative;
+  overflow: hidden;
+}
+
+.extras-card::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle, rgba(163, 139, 250, 0.25), transparent 70%);
+  pointer-events: none;
+}
+
+.extras-card.visible {
+  display: block;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.extras-header {
+  margin-bottom: 20px;
+}
+
+.extras-tag {
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #a78bfa;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.extras-header h2 {
+  font-size: 1.4rem;
+  color: #fff;
+  font-weight: 700;
+}
+
+.extras-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.extra-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 14px 14px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.extra-item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(163,139,250,0.12), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+  border-radius: 14px;
+}
+
+.extra-item:hover::after {
+  opacity: 1;
+}
+
+.extra-item:hover {
+  transform: translateY(-3px);
+  border-color: rgba(163, 139, 250, 0.4);
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.25);
+}
+
+.extra-icon-wrap {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(163, 139, 250, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  color: #c4b5fd;
+  flex-shrink: 0;
+}
+
+.extra-arrow {
+  margin-left: auto;
+  font-size: 0.7rem;
+  color: #888;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.extra-item:hover .extra-arrow {
+  color: #a78bfa;
+  transform: translate(2px, -2px);
+}
+#matrix-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  opacity: 0.25; / ajuste aqui: 0.2 = mais sutil, 0.6 = mais intenso */
+  pointer-events: none;
+}
